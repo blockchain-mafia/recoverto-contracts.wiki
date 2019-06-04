@@ -69,7 +69,7 @@ Change the address used to encrypt the description link and the description.
 |name |type |description
 |-----|-----|-----------
 |_finder|address|The specified address.
-Get IDs for claims where the specified address is the finder. Note that the complexity is O(c), where c is amount of claims.
+Get IDs for claims where the specified address is the finder. Note that the complexity is O(c), where c is the number of claims.
 Return : claimIDs The claim IDs.
 
 ## arbitrator - view
@@ -81,12 +81,6 @@ _No parameters_
 |-----|-----|-----------
 |_claimID|uint256|The index of the claim.
 Appeal an appealable ruling. Transfer the funds to the arbitrator. Note that no checks are required as the checks are done by the arbitrator.
-
-## resetClaims - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The ID of the item.
-Reset claims for an item.
 
 ## acceptClaim - read
 |name |type |description
@@ -123,7 +117,7 @@ Claim an item.
 |name |type |description
 |-----|-----|-----------
 |_claimID|uint256|The index of the claim.
-Pay finder if owner of the item fails to pay the fee.
+Pay finder if the owner of the item fails to pay the fee.
 
 ## changeTimeoutLocked - read
 |name |type |description
