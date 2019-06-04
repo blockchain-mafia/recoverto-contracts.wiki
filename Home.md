@@ -1,40 +1,16 @@
 # Recover
 
-
-## owners - view
+## payArbitrationFeeByFinder - read
 |name |type |description
 |-----|-----|-----------
-||address|
-**Add Documentation for the method here**
+|_claimID|uint256|The index of the claim.
+Pay the arbitration fee to raise a dispute. To be called by the finder. UNTRUSTED. Note that this function mirrors payArbitrationFeeByFinder.
 
 ## payArbitrationFeeByOwner - read
 |name |type |description
 |-----|-----|-----------
-|_itemID|bytes32|The index of the transaction.
-Pay the arbitration fee to raise a dispute. To be called by the owner. UNTRUSTED. Note that the arbitrator can have createDispute throw, which will make this function throw and therefore lead to a party being timed-out. This is not a vulnerability as the arbitrator can rule in favor of one party anyway.
-
-## arbitratorExtraData - view
-_No parameters_
-**Add Documentation for the method here**
-
-## itemIDtoClaimAcceptedID - view
-|name |type |description
-|-----|-----|-----------
-||bytes32|
-**Add Documentation for the method here**
-
-## timeOutByOwner - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-Reimburse owner of the item if the finder fails to pay the fee.
-
-## acceptClaim - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
 |_claimID|uint256|The index of the claim.
-Accept a claim a item.
+Pay the arbitration fee to raise a dispute. To be called by the owner. UNTRUSTED. Note that the arbitrator can have createDispute throw, which will make this function throw and therefore lead to a party being timed-out. This is not a vulnerability as the arbitrator can rule in favor of one party anyway.
 
 ## isItemExist - view
 |name |type |description
@@ -70,12 +46,6 @@ Change the reward amount of the item.
 Get IDs for items where the specified address is the owner.
 Return : itemIDs The items IDs.
 
-## payArbitrationFeeByFinder - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-Pay the arbitration fee to raise a dispute. To be called by the finder. UNTRUSTED. Note that this function mirrors payArbitrationFeeByFinder.
-
 ## changeAddressAndDescriptionEncrypted - read
 |name |type |description
 |-----|-----|-----------
@@ -95,24 +65,36 @@ Return : claimIDs The claim IDs.
 _No parameters_
 **Add Documentation for the method here**
 
+## appeal - read
+|name |type |description
+|-----|-----|-----------
+|_claimID|uint256|The index of the claim.
+Appeal an appealable ruling. Transfer the funds to the arbitrator. Note that no checks are required as the checks are done by the arbitrator.
+
 ## resetClaims - read
 |name |type |description
 |-----|-----|-----------
 |_itemID|bytes32|The ID of the item.
 Reset claims for a item.
 
+## acceptClaim - read
+|name |type |description
+|-----|-----|-----------
+|_claimID|uint256|The index of the claim.
+Accept a claim a item.
+
+## submitEvidence - read
+|name |type |description
+|-----|-----|-----------
+|_claimID|uint256|The index of the claim.
+|_evidence|string|A link to an evidence using its URI.
+Submit a reference to evidence. EVENT.
+
 ## claims - view
 |name |type |description
 |-----|-----|-----------
 ||uint256|
 **Add Documentation for the method here**
-
-## reimburse - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-|_amountReimbursed|uint256|Amount to reimburse in wei.
-Reimburse owner of the item. To be called if the item can't be fully returned.
 
 ## feeTimeout - view
 _No parameters_
@@ -125,6 +107,12 @@ _No parameters_
 |_finder|address|The address of the finder.
 |_descriptionLink|string|The link to the description of the item (optionnal).
 Claim a item.
+
+## timeOutByFinder - read
+|name |type |description
+|-----|-----|-----------
+|_claimID|uint256|The index of the claim.
+Pay finder if owner of the item fails to pay the fee.
 
 ## changeTimeoutLocked - read
 |name |type |description
@@ -140,25 +128,6 @@ Change the reward amount of the item.
 Get claims of an item.
 Return : The claim IDs.
 
-## executeTransaction - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-Transfer the transaction's amount to the finder if the timeout has passed.
-
-## timeOutByFinder - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-Pay finder if owner of the item fails to pay the fee.
-
-## pay - read
-|name |type |description
-|-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-|_amount|uint256|Amount to pay in wei.
-Pay finder. To be called if the item has been returned.
-
 ## disputeIDtoClaimAcceptedID - view
 |name |type |description
 |-----|-----|-----------
@@ -171,11 +140,18 @@ Pay finder. To be called if the item has been returned.
 |_description|string|The contact information.
 Change the general contact fallback information.
 
-## appeal - read
+## executeTransaction - read
 |name |type |description
 |-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-Appeal an appealable ruling. Transfer the funds to the arbitrator. Note that no checks are required as the checks are done by the arbitrator.
+|_claimID|uint256|The index of the claim.
+Transfer the transaction's amount to the finder if the timeout has passed.
+
+## pay - read
+|name |type |description
+|-----|-----|-----------
+|_claimID|uint256|The index of the claim.
+|_amount|uint256|Amount to pay in wei.
+Pay finder. To be called if the item has been returned.
 
 ## addItem - read
 |name |type |description
@@ -187,12 +163,18 @@ Appeal an appealable ruling. Transfer the funds to the arbitrator. Note that no 
 |_timeoutLocked|uint256|Timeout after which the finder can call the function `executePayment`.
 Add item.
 
-## submitEvidence - read
+## timeOutByOwner - read
 |name |type |description
 |-----|-----|-----------
-|_itemID|bytes32|The index of the item.
-|_evidence|string|A link to an evidence using its URI.
-Submit a reference to evidence. EVENT.
+|_claimID|uint256|The index of the claim.
+Reimburse owner of the item if the finder fails to pay the fee.
+
+## reimburse - read
+|name |type |description
+|-----|-----|-----------
+|_claimID|uint256|The index of the claim.
+|_amountReimbursed|uint256|Amount to reimburse in wei.
+Reimburse owner of the item. To be called if the item can't be fully returned.
 
 ## constructor - read
 |name |type |description
@@ -205,14 +187,14 @@ function Object() { [native code] }
 ## HasToPayFee - read
 |name |type |description
 |-----|-----|-----------
-|_transactionID|uint256|
+|_claimID|uint256|
 |_party|uint8|
 **Add Documentation for the method here**
 
 ## Fund - read
 |name |type |description
 |-----|-----|-----------
-|_itemID|bytes32|
+|_claimID|uint256|
 |_party|uint8|
 |_amount|uint256|
 **Add Documentation for the method here**
