@@ -1,5 +1,16 @@
 # Recover
 
+
+## owners - view
+|name |type |description
+|-----|-----|-----------
+||address|
+**Add Documentation for the method here**
+
+## arbitratorExtraData - view
+_No parameters_
+**Add Documentation for the method here**
+
 ## payArbitrationFeeByFinder - read
 |name |type |description
 |-----|-----|-----------
@@ -75,13 +86,13 @@ Appeal an appealable ruling. Transfer the funds to the arbitrator. Note that no 
 |name |type |description
 |-----|-----|-----------
 |_itemID|bytes32|The ID of the item.
-Reset claims for a item.
+Reset claims for an item.
 
 ## acceptClaim - read
 |name |type |description
 |-----|-----|-----------
 |_claimID|uint256|The index of the claim.
-Accept a claim a item.
+Accept a claim an item.
 
 ## submitEvidence - read
 |name |type |description
@@ -106,7 +117,7 @@ _No parameters_
 |_itemID|bytes32|The index of the item.
 |_finder|address|The address of the finder.
 |_descriptionLink|string|The link to the description of the item (optionnal).
-Claim a item.
+Claim an item.
 
 ## timeOutByFinder - read
 |name |type |description
